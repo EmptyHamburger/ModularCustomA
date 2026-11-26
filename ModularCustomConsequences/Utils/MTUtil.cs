@@ -5,7 +5,7 @@ namespace MTCustomScripts.Utils;
 internal static class MTUtil
 {
     public static List<int> _rendererRefreshInstanceIDList = new();
-    public static void UpdateState(bool updatePassive = true, bool updateViewAfterChoice = true, bool updateViewState = true, bool updateRenderer = true)
+    public static void UpdateState(bool updatePassive = true, bool updateViewAfterChoice = false, bool updateViewState = false, bool updateRenderer = true)
     {
         BattleObjectManager objManager = SingletonBehavior<BattleObjectManager>.Instance;
         if (updatePassive) objManager.UpdatePassiveState();
