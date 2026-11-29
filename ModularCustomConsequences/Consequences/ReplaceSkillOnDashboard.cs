@@ -32,7 +32,9 @@ public class ConsequenceReplaceSkillOnDashboard : IModularConsequence
 		}
 
 		SinActionModel targetAction = unitModel.GetSinActionList()[sinActionIndex];
-		targetAction.currentSinList[unitSinModelIndex] = new(skillID, unitModel, targetAction, true);
+		UnitSinModel sinModel = new(skillID, unitModel, targetAction, true);
+		sinModel._currentAction = new(sinModel, unitModel, targetAction);
+		targetAction.currentSinList[unitSinModelIndex] = sinModel;
 	}
 
 	private class SkillComparer : IComparer<(int, int)>
