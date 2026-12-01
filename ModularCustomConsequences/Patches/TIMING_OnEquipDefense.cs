@@ -1,5 +1,4 @@
-﻿using BattleUI;
-using BattleUI.Operation;
+﻿using BattleUI.Operation;
 using HarmonyLib;
 using Il2CppSystem.Collections.Generic;
 using ModularSkillScripts;
@@ -17,32 +16,36 @@ public class OnEquipDefense
 		if (equiped)
 		{
 			int actevent = MainClass.timingDict["OnEquipDefense"];
-			SkillModel defenseSkill = sinAction.currentSinList[0].GetSkill();
-			BattleActionModel actionModel = sinAction.currentSinList[0].GetBattleActionModel();
-			BattleUnitModel unitModel = actionModel.Model;
+			UnitSinModel sinModel = sinAction.currentSinList[0];
 
-			foreach (BuffModel buf in actionModel.Model.GetActivatedBuffModels())
+			SkillModel defenseSkill = sinModel.GetSkill();
+			BattleActionModel actionModel = sinModel.GetBattleActionModel();
+			BattleUnitModel unitModel = actionModel.Model;
+			foreach (BuffModel buf in unitModel._buffDetail.GetActivatedBuffModelAll())
 			{
 				foreach (ModularSA modba in SkillScriptInitPatch.GetAllModbaFromBuffModel(buf))
 				{
+					if (modba.activationTiming != actevent) continue;
 					modba.modsa_buffModel = buf;
 					modba.Enact(unitModel, defenseSkill, actionModel, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
 				}
 			}
 
-			foreach (PassiveModel passiveModel in unitModel._passiveDetail.PassiveList.CopyList())
+			foreach (PassiveModel passiveModel in unitModel._passiveDetail._passivelist.CopyList())
 			{
 				foreach (ModularSA modpa in SkillScriptInitPatch.GetAllModpaFromPasmodel(passiveModel))
 				{
+					if (modpa.activationTiming != actevent) continue;
 					modpa.modsa_passiveModel = passiveModel;
 					modpa.Enact(unitModel, defenseSkill, actionModel, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
 				}
 			}
 
-			foreach (EgoPassiveModel egoPassiveModel in unitModel._passiveDetail.EgoPassiveList.CopyList())
+			foreach (EgoPassiveModel egoPassiveModel in unitModel._passiveDetail._egoPassiveList.CopyList())
 			{
 				foreach (ModularSA modpa in SkillScriptInitPatch.GetAllModpaFromPasmodel(egoPassiveModel, false))
 				{
+					if (modpa.activationTiming != actevent) continue;
 					modpa.modsa_passiveModel = egoPassiveModel;
 					modpa.Enact(unitModel, defenseSkill, actionModel, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
 				}
@@ -53,11 +56,13 @@ public class OnEquipDefense
 				List<ModularSA> modpaList = SkillScriptInitPatch.GetAllModpaFromPasmodelSupport(supportPassive);
 				for (int i = 0; i < modpaList.Count; i++)
 				{
+					if (modpaList[i].activationTiming != actevent) continue;
 					supportPassive._script._owner = unitModel;
 					modpaList[i].Enact(unitModel, defenseSkill, actionModel, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
 				}
 			}
 
+			/*
 			if (Main.Instance.equipdefense_refreshslotview)
 			{
 				NewOperationSinActionSlot newOperationSinActionSlot = null;
@@ -90,6 +95,7 @@ public class OnEquipDefense
 					}
 				}
 			}
+			*/
 		}
 	}
 }

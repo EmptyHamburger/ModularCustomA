@@ -18,16 +18,17 @@ public class ConsequenceUpgradeSkillOnDashboard : IModularConsequence
 				SkillModel skillModel = sinSlot.currentSinList[i].GetSkill();
 				if (skillModel.GetID() == skillID)
 				{
-					sinSlot.currentSinList[i] = new(upgradedID, unitModel, sinSlot, true);
-					goto End;
+					UnitSinModel sinModel = new(upgradedID, unitModel, sinSlot, true);
+					sinModel._currentAction = new(sinModel, unitModel, sinSlot);
+					sinSlot.currentSinList[i] = sinModel;
+					break;
 				}
 				else if(skillModel.IsDefense() && sinSlot.GetReplacedSinByDefenseSkill().GetSkill().GetID() == skillID)
 				{
 					sinSlot.ChangeReplacedSinByDefenseSkillAtoB(skillID, upgradedID);
-					goto End;
+					break;
 				}
 			}
 		}
-	End: return;
 	}
 }

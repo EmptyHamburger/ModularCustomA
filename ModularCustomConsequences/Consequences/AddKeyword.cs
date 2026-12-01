@@ -16,11 +16,11 @@ public class ConsequenceAddKeyword : IModularConsequence
 			{
 				if (circles.Length > 2 && !unit.AssociationList.Contains(keyword))
 				{
-					unit.AddAssociation(keyword);
+					unit.AssociationList.Add(keyword);
 				}
-				else if (!unit.HasUnitKeyword(keyword))
+				else if (!unit.UnitKeywordList.Contains(keyword))
 				{
-					unit.AddUnitKeyword(keyword);
+					unit.UnitKeywordList.Add(keyword);
 				}
 			}
 		}
