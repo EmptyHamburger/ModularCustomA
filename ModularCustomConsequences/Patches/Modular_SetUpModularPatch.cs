@@ -36,10 +36,10 @@ internal class Modular_SetupModular
 					// if (hitArgs.Contains("NoCrit")) _onlyNonCrit = true;
 					// else if (hitArgs.Contains("Crit")) _onlyCrit = true;
 					// BUFF_UNIQUE_KEYWORD parsedKeyword = CustomBuffs.ParseBuffUniqueKeyword(hitArgs);
-					if (!Il2CppSystem.Enum.TryParse(hitArgs, out BUFF_UNIQUE_KEYWORD parsedKeyword)) parsedKeyword = BUFF_UNIQUE_KEYWORD.None;
-					__instance.keywordTrigger = parsedKeyword;
-					MTCustomScripts.Main.Instance.keywordTriggerDict[__instance.Pointer.ToInt64()] = parsedKeyword;
-					MainClass.Logg.LogInfo($"Parsed keyword trigger for OnGainBuff: {parsedKeyword.ToString()}; Input: {hitArgs}");
+					// if (!Il2CppSystem.Enum.TryParse(hitArgs, out BUFF_UNIQUE_KEYWORD parsedKeyword)) parsedKeyword = BUFF_UNIQUE_KEYWORD.None;
+					// __instance.keywordTrigger = parsedKeyword;
+					// MTCustomScripts.Main.Instance.keywordTriggerDict[__instance.Pointer.ToInt64()] = parsedKeyword;
+					// MainClass.Logg.LogInfo($"Parsed keyword trigger for OnGainBuff: {parsedKeyword.ToString()}; Input: {hitArgs}");
 
 					//if (!bool.TryParse(hitArgs, out bool result)) result = false;
 					//MTCustomScripts.Main.Instance.equipdefense_refreshslotview = result;
@@ -52,11 +52,11 @@ internal class Modular_SetupModular
 					// {
 					//     MainClass.Logg.LogInfo("SpecialAction with no parsed key, default to LeftControl");
 				}
-				else if (circle_0 == "OnGainBuff")
-				{
-					MainClass.Logg.LogInfo("OnGainBuff with no keyword detected, default to None");
-					MTCustomScripts.Main.Instance.keywordTriggerDict[__instance.Pointer.ToInt64()] = BUFF_UNIQUE_KEYWORD.None;
-				}
+				// else if (circle_0 == "OnGainBuff")
+				// {
+				// 	MainClass.Logg.LogInfo("OnGainBuff with no keyword detected, default to None");
+				// 	MTCustomScripts.Main.Instance.keywordTriggerDict[__instance.Pointer.ToInt64()] = BUFF_UNIQUE_KEYWORD.None;
+				// }
 				else if (circle_0 == "OnActivateDurante" || circle_0 == "AfterDuranteAnim")
 				{
 					MainClass.Logg.LogInfo("OnActivateDurante/AfterDuranteAnim with no keyword detected, default to NONE");

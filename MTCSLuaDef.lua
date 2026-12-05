@@ -1,7 +1,7 @@
 ---@meta
 
 --[[
-    MTCustomScripts Version: v35.123.4
+    MTCustomScripts Version: v35.124.4
 ]]
 
 --#region Aliases
@@ -791,14 +791,16 @@ function issinnerfielded(characterID) return 0 end
 ---@param isAssociation? any --Whether or not the keyword is an association | If this option exists, it tries to add the keyword as an association ID instead
 function addkeyword(Multi_Target, keywordName, isAssociation) return end
 
----Clears all temporary skill abilities (like changed sin affinities, scripts given via giveskillscript, etc.) from all of your skills in the dashboard
+---THIS FUNCTION NO LONGER EXIST. Clears all temporary skill abilities (like changed sin affinities, scripts given via giveskillscript, etc.) from all of your skills in the dashboard
 ---@param Multi_Target string --Modular's Multi-Target
+---@deprecated
 function clearalltempskillabilities(Multi_Target) return end
 
----Replaces all of the skill affinities on your slots with the specified affinity
+---THIS FUNCTION NO LONGER EXIST. Replaces all of the skill affinities on your slots with the specified affinity
 ---@param Multi_Target string --Modular's Multi-Target
 ---@param sinType SinResType
 ---@param includeEgo? any --Whether or not to include EGO | If this option exists, it also changes the sin affinities of EGOs. They're normally ignored
+---@deprecated
 function replaceallaffinity(Multi_Target, sinType, includeEgo) return end
 
 ---Replaces a skill on a dashboard with a specified skill at the specified coordinates
@@ -1013,6 +1015,9 @@ function removeallactions() return end
 ---@return integer | -1
 ---@nodiscard
 function getparryingclashpower(target) return 0 end
+
+---Can be used on any timing that uses a Skill. Updates the Skill's view on the dashboard, then activates the glowing effect that happens when you equip a Defense Skill
+function defenseequipeffect() return end
 --#endregion
 
 --#region Exclusive .lua functions

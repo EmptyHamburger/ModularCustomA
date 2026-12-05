@@ -17,10 +17,10 @@ internal class EquipDefenseOperation
 
     [HarmonyPatch(typeof(UniquePatches), nameof(UniquePatches.RunSpecialAction))]
     [HarmonyPostfix]
-    public static void Postfix_UniquePatches_RunSpecialAction(SinActionModel sinAction, ref bool __result)
+    public static void Postfix_UniquePatches_RunSpecialAction(SinActionModel sinAction)
     {
+        int actevent = MainClass.timingDict["SpecialAction"];
         BattleUnitModel unit = sinAction.actionSlot.Owner;
-        if (!unit.IsActionable()) __result = false;
         
         foreach (PassiveModel passiveModel in unit._passiveDetail.PassiveList) {
             if (!passiveModel.CheckActiveCondition()) continue;
@@ -28,11 +28,12 @@ internal class EquipDefenseOperation
             if (!SkillScriptInitPatch.modpaDict.ContainsKey(passiveModel_intlong)) continue;
                     
             foreach (ModularSA modpa in SkillScriptInitPatch.modpaDict[passiveModel_intlong]) {
+                if (modpa.activationTiming != actevent) continue;
                 if (!Input.GetKeyInt(modpa.SpecialKey)) continue;
                 MTCustomScripts.Main.Instance.special_slotindex = sinAction.GetSlotIndex();
                 // MainClass.Logg.LogInfo("FoundS modpassive - SPECIAL: " + modpa.passiveID);
                 // MainClass.Logg.LogInfo("Triggered Key: " + modpa.SpecialKey.ToString());
-                __result = true;
+                // __result = true;
                 // modpa.modsa_passiveModel = passiveModel;
                 // modpa.Enact(passiveModel.Owner, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
             }
@@ -45,9 +46,10 @@ internal class EquipDefenseOperation
 
             foreach (ModularSA modpa in SkillScriptInitPatch.modpaDict[passiveModel_intlong])
             {
+                if (modpa.activationTiming != actevent) continue;
                 if (!Input.GetKeyInt(modpa.SpecialKey)) continue;
                 MTCustomScripts.Main.Instance.special_slotindex = sinAction.GetSlotIndex();
-                __result = true;
+                // __result = true;
                 // MainClass.Logg.LogInfo("FoundS modpassive - SPECIAL: " + modpa.passiveID);
                 // MainClass.Logg.LogInfo("Triggered Key: " + modpa.SpecialKey.ToString());
                 // modpa.modsa_passiveModel = passiveModel;
