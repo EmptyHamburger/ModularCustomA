@@ -9,12 +9,19 @@ public class ConsequenceReplaceSkillOnDashboard : IModularConsequence
 	{
 		BattleUnitModel unitModel = modular.GetTargetModel(circles[0]);
 		if (unitModel == null) return;
+		int skillID = modular.GetNumFromParamString(circles[1]);
 
-		int sinActionIndex = modular.GetNumFromParamString(circles[1]);
-		int unitSinModelIndex = modular.GetNumFromParamString(circles[2]);
-		int skillID = modular.GetNumFromParamString(circles[3]);
+		int sinActionIndex;
+		int sinModelIndex;
+		bool determinedSlot = circles.Length > 3;
+		if (determinedSlot)
+		{
+			sinActionIndex = modular.GetNumFromParamString(circles[2]);
+			sinModelIndex = modular.GetNumFromParamString(circles[3]);
 
-		if (sinActionIndex < 0 || unitSinModelIndex < 0)
+			if (sinActionIndex < 0 || sinModelIndex < 0) return;
+		}
+		else
 		{
 			List<(int, int)> skillSlotList = [];
 			foreach (SinActionModel sinSlot in unitModel.GetSinActionList())
@@ -28,13 +35,13 @@ public class ConsequenceReplaceSkillOnDashboard : IModularConsequence
 			}
 			skillSlotList.Sort(new SkillComparer());
 			sinActionIndex = skillSlotList[0].Item1;
-			unitSinModelIndex = skillSlotList[0].Item2;
+			sinModelIndex = skillSlotList[0].Item2;
 		}
 
 		SinActionModel targetAction = unitModel.GetSinActionList()[sinActionIndex];
 		UnitSinModel sinModel = new(skillID, unitModel, targetAction, true);
 		sinModel._currentAction = new(sinModel, unitModel, targetAction);
-		targetAction.currentSinList[unitSinModelIndex] = sinModel;
+		targetAction.currentSinList[sinModelIndex] = sinModel;
 	}
 
 	private class SkillComparer : IComparer<(int, int)>
