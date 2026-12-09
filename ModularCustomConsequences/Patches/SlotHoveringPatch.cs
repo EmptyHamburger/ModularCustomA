@@ -19,6 +19,8 @@ internal static class SlotHoveringPatch
         BattleUnitModel unit = sinAction._unitModel;
         int actevent = MainClass.timingDict["OnDashboardSkillHover"];
 
+        bool refreshState = false;
+
         if (unit != null)
         {
             foreach (PassiveModel passiveModel in unit._passiveDetail.PassiveList)
@@ -33,6 +35,7 @@ internal static class SlotHoveringPatch
                     
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, sinAction?._currentBattleAction?._skill, sinAction?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -48,6 +51,7 @@ internal static class SlotHoveringPatch
 
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, sinAction?._currentBattleAction?._skill, sinAction?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -62,6 +66,7 @@ internal static class SlotHoveringPatch
 
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(unit, sinAction?._currentBattleAction?._skill, sinAction?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -77,11 +82,12 @@ internal static class SlotHoveringPatch
                     if (modsa.activationTiming != actevent) continue;
 
                     modsa.Enact(unit, skill, sinAction?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
     // SingletonBehavior<BattleUIRoot>.Instance.ShowExpectedSkillInfoByOverAction(abActionSlot.currentSelectSin, abActionSlot);
 
@@ -92,6 +98,8 @@ internal static class SlotHoveringPatch
         // MTCustomScripts.Main.Logger.LogFatalError($"Postfix_BattleUIRoot_ShowExpectedSkillInfoByOverAction");
 
         SinActionModel targeterSAM = MTCustomScripts.Main.currentSinActionModelPlayer;
+
+        bool refreshState = false;
 
         if (targeterSAM != null)
         {
@@ -111,6 +119,7 @@ internal static class SlotHoveringPatch
                         
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, targeterSAM?._currentBattleAction?._skill, targeterSAM?._currentBattleAction, targetSinAction?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -126,6 +135,7 @@ internal static class SlotHoveringPatch
 
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, targeterSAM?._currentBattleAction?._skill, targeterSAM?._currentBattleAction, targetSinAction?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -140,6 +150,7 @@ internal static class SlotHoveringPatch
 
                         modba.modsa_buffModel = buffModel;
                         modba.Enact(unit, targeterSAM?._currentBattleAction?._skill, targeterSAM?._currentBattleAction, targetSinAction?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
@@ -155,6 +166,7 @@ internal static class SlotHoveringPatch
                         if (modsa.activationTiming != actevent) continue;
 
                         modsa.Enact(unit, skill, targeterSAM?._currentBattleAction, targetSinAction?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
@@ -178,6 +190,7 @@ internal static class SlotHoveringPatch
                         
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, targetSinAction?._currentBattleAction?._skill, targetSinAction?._currentBattleAction, targeterSAM?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -193,6 +206,7 @@ internal static class SlotHoveringPatch
 
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, targetSinAction?._currentBattleAction?._skill, targetSinAction?._currentBattleAction, targeterSAM?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -207,6 +221,7 @@ internal static class SlotHoveringPatch
 
                         modba.modsa_buffModel = buffModel;
                         modba.Enact(unit, targetSinAction?._currentBattleAction?._skill, targetSinAction?._currentBattleAction, targeterSAM?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
@@ -222,11 +237,12 @@ internal static class SlotHoveringPatch
                         if (modsa.activationTiming != actevent) continue;
 
                         modsa.Enact(unit, skill, targetSinAction?._currentBattleAction, targeterSAM?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
 }

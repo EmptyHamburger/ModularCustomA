@@ -18,6 +18,8 @@ public class WaitCommand_Patches
             List<BattleUnitModel> unitList = SingletonBehavior<BattleObjectManager>.Instance.GetModelList();
             int actevent = MainClass.timingDict["WaitCommand"];
             List<BattleActionModel> bamList = Singleton<BattleActionModelManager>.Instance.GetActionList();
+
+            bool refreshState = false;
             foreach (BattleUnitModel unit in unitList)
             {
                 foreach (PassiveModel passiveModel in unit._passiveDetail.PassiveList)
@@ -30,6 +32,7 @@ public class WaitCommand_Patches
                     {
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -43,6 +46,7 @@ public class WaitCommand_Patches
                     {
                         modpa.modsa_passiveModel = passiveModel;
                         modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
 
@@ -55,6 +59,7 @@ public class WaitCommand_Patches
                     {
                         modba.modsa_buffModel = buffModel;
                         modba.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
@@ -69,11 +74,12 @@ public class WaitCommand_Patches
                     foreach(ModularSA modsa in SkillScriptInitPatch.modsaDict[intLong])
                     {
                         modsa.Enact(bam._model, skill, bam, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                        refreshState = true;
                     }
                 }
             }
 
-            MTUtil.UpdateState();
+            if (refreshState) MTUtil.UpdateState();
         }
     }
 }
