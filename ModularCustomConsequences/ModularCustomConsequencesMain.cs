@@ -749,6 +749,7 @@ public class Main : BasePlugin
 			MainClass.consequenceDict["allowopeninfo"] = new MTCustomScripts.Consequences.ConsequenceAllowOpenInfo();
 			MainClass.consequenceDict["removeallactions"] = new MTCustomScripts.Consequences.ConsequenceRemoveAllActions();
 			MainClass.consequenceDict["defenseequipeffect"] = new MTCustomScripts.Consequences.ConsequenceDefenseEquipEffect();
+			MainClass.consequenceDict["addbuffability"] = new MTCustomScripts.Consequences.ConsequenceAddBuffAbility();
 
 			//Sec
 			MainClass.consequenceDict["changecustommotion"] = new MTCustomScripts.Consequences.ConsequenceChangeCustomMotion();
