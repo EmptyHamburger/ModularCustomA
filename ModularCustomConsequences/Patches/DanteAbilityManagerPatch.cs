@@ -27,6 +27,9 @@ internal static class DuranteManager
         int actevent = MainClass.timingDict["OnActivateDurante"];
         List<BattleActionModel> bamList = Singleton<BattleActionModelManager>.Instance.GetActionList();
         MTCustomScripts.Main.Instance.durante_keyword = level;
+
+        bool refreshState = false;
+
         foreach (BattleUnitModel unit in unitList)
         {
             foreach (PassiveModel passiveModel in unit._passiveDetail.PassiveList)
@@ -44,6 +47,7 @@ internal static class DuranteManager
                     
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -62,6 +66,7 @@ internal static class DuranteManager
 
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -79,6 +84,7 @@ internal static class DuranteManager
 
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -98,11 +104,12 @@ internal static class DuranteManager
                     if ((trigger != SEPIRA.NONE) && (trigger != level)) continue;
 
                     modsa.Enact(bam._model, skill, bam, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
 
 
@@ -117,6 +124,9 @@ internal static class DuranteManager
         List<BattleActionModel> bamList = Singleton<BattleActionModelManager>.Instance.GetActionList();
         SEPIRA sepira = GetDuranteKeywordIdForUI(abilityId);
         MTCustomScripts.Main.Instance.durante_keyword = sepira;
+
+        bool refreshState = false;
+
         foreach (BattleUnitModel unit in unitList)
         {
             foreach (PassiveModel passiveModel in unit._passiveDetail.PassiveList)
@@ -134,6 +144,7 @@ internal static class DuranteManager
                     
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -152,6 +163,7 @@ internal static class DuranteManager
 
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -169,6 +181,7 @@ internal static class DuranteManager
 
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(unit, null, null, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -188,11 +201,12 @@ internal static class DuranteManager
                     if ((trigger != SEPIRA.NONE) && (trigger != sepira)) continue;
 
                     modsa.Enact(bam._model, skill, bam, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
 
     private static SEPIRA GetDuranteKeywordIdForUI(int abilityId)

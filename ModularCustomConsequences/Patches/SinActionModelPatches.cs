@@ -26,6 +26,8 @@ internal class SinActionModelPatches
         MTCustomScripts.Main.lastSinSlotIndex = __instance.GetSlotIndex();
         BattleUnitModel sourceUnit = __instance._unitModel;
 
+        bool refreshState = false;
+
         SkillModel skillModel = __instance?._currentBattleAction?._skill;
         if (skillModel != null)
         {
@@ -35,6 +37,7 @@ internal class SinActionModelPatches
                 foreach (ModularSA modsa in SkillScriptInitPatch.modsaDict[skillmodel_intlong].ToArray())
                 {
                     modsa.Enact(sourceUnit, skillModel, __instance?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -51,6 +54,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(sourceUnit, __instance?._currentBattleAction?._skill, __instance?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -64,6 +68,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(sourceUnit, __instance?._currentBattleAction?._skill, __instance?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -76,6 +81,7 @@ internal class SinActionModelPatches
                 {
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(sourceUnit, __instance?._currentBattleAction?._skill, __instance?._currentBattleAction, null, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -98,6 +104,7 @@ internal class SinActionModelPatches
                     
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, __instance?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -113,6 +120,7 @@ internal class SinActionModelPatches
 
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(unit, null, null, __instance?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
 
@@ -127,6 +135,7 @@ internal class SinActionModelPatches
 
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(unit, null, null, __instance?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
@@ -143,11 +152,12 @@ internal class SinActionModelPatches
                     if (modsa.activationTiming != actevent) continue;
 
                     modsa.Enact(bam._model, skill, bam, __instance?._currentBattleAction, actevent, BATTLE_EVENT_TIMING.ALL_TIMING);
+                    refreshState = true;
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
 
     [HarmonyPatch(typeof(SinActionModel), nameof(SinActionModel.SelectSin), new Type[]{typeof(UnitSinModel), typeof(SinActionModel)})]
@@ -156,6 +166,8 @@ internal class SinActionModelPatches
     {
         BattleUnitModel selector = __instance?._unitModel;
         BattleUnitModel target = targetSinAction?._unitModel;
+
+        bool refreshState = false;
 
         if (selector != null)
         {
@@ -169,6 +181,7 @@ internal class SinActionModelPatches
                     foreach (ModularSA modsa in SkillScriptInitPatch.modsaDict[skillmodel_intlong].ToArray())
                     {
                         modsa.Enact(selector, skillModel, __instance._currentBattleAction, targetSinAction?._currentBattleAction, actevent_OnSlotSelectsTarget, BATTLE_EVENT_TIMING.NONE);
+                        refreshState = true;
                     }
                 }
             }
@@ -183,6 +196,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(selector, skillModel, __instance._currentBattleAction, targetSinAction?._currentBattleAction, actevent_OnSlotSelectsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
 
@@ -196,6 +210,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(selector, skillModel, __instance._currentBattleAction, targetSinAction?._currentBattleAction, actevent_OnSlotSelectsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
 
@@ -208,6 +223,7 @@ internal class SinActionModelPatches
                 {
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(selector, skillModel, __instance._currentBattleAction, targetSinAction?._currentBattleAction, actevent_OnSlotSelectsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
         }
@@ -224,6 +240,7 @@ internal class SinActionModelPatches
                     foreach (ModularSA modsa in SkillScriptInitPatch.modsaDict[skillmodel_intlong].ToArray())
                     {
                         modsa.Enact(target, skillModel, targetSinAction._currentBattleAction, __instance._currentBattleAction, actevent_OnSlotSelectedAsTarget, BATTLE_EVENT_TIMING.NONE);
+                        refreshState = true;
                     }
                 }
             }
@@ -238,6 +255,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(target, skillModel, targetSinAction?._currentBattleAction, __instance._currentBattleAction, actevent_OnSlotSelectedAsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
 
@@ -251,6 +269,7 @@ internal class SinActionModelPatches
                 {
                     modpa.modsa_passiveModel = passiveModel;
                     modpa.Enact(target, skillModel, targetSinAction?._currentBattleAction, __instance._currentBattleAction, actevent_OnSlotSelectedAsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
 
@@ -263,10 +282,11 @@ internal class SinActionModelPatches
                 {
                     modba.modsa_buffModel = buffModel;
                     modba.Enact(target, skillModel, targetSinAction?._currentBattleAction, __instance._currentBattleAction, actevent_OnSlotSelectedAsTarget, BATTLE_EVENT_TIMING.NONE);
+                    refreshState = true;
                 }
             }
         }
 
-        MTUtil.UpdateState();
+        if (refreshState) MTUtil.UpdateState();
     }
 }

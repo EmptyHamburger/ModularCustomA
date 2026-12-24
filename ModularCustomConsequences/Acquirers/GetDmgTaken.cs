@@ -15,8 +15,8 @@ namespace MTCustomScripts.Acquirers
             return turntime switch
             {
                 "prev" => targetModel.GetHitAttackDamagePrevRound(),
-                "current" => targetModel.GetHitAttackDamageThisRound(),
-                _ => targetModel._state._totalTakeDamageInThisBattle
+                "total" => targetModel._state._totalTakeDamageInThisBattle,
+                _ => targetModel.GetHitAttackDamageThisRound()
             };
         }
     }
