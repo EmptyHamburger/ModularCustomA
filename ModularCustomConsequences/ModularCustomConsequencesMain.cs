@@ -533,44 +533,43 @@ public class Main : BasePlugin
 		// AddTiming(harmony, typeof(OnUseBuff), ["OnUseBuff"], [90919]);
 		AddTiming(harmony, typeof(CombatEnd), ["CombatEnd"], [90920]);
 		MainClass.timingDict.Add("SortAction", 7332);
-		MainClass.timingDict.Add("Parrying", 7333);
 		MainClass.timingDict.Add("BeforeRoundStart", 7334);
-		MainClass.timingDict.Add("WaitCommand", 7335);
-		MainClass.timingDict.Add("OnDeselectSin", 7336);
-		MainClass.timingDict.Add("OnSlotSelectsTarget", 7337);
-		MainClass.timingDict.Add("OnSlotSelectedAsTarget", 7338);
-		MainClass.timingDict.Add("OnActivateDurante", 7339);
-		MainClass.timingDict.Add("AfterCoinParrying", 7340);
+		// MainClass.timingDict.Add("WaitCommand", 7335);
+		// MainClass.timingDict.Add("OnDeselectSin", 7336);
+		// MainClass.timingDict.Add("OnSlotSelectsTarget", 7337);
+		// MainClass.timingDict.Add("OnSlotSelectedAsTarget", 7338);
+		// MainClass.timingDict.Add("OnActivateDurante", 7339);
+		// MainClass.timingDict.Add("AfterCoinParrying", 7340);
 		MainClass.timingDict.Add("EnemyKillAbnor", 7341);
-		MainClass.timingDict.Add("AfterDuranteAnim", 7342);
-		MainClass.timingDict.Add("OnDashboardSkillHover", 7343);
-		MainClass.timingDict.Add("OnSlotHoverTarget", 7344);
-		MainClass.timingDict.Add("OnSlotHoveredBy", 7345);
-		MainClass.timingDict.Add("OnDeselectSinGlobal", 7346);
-		MainClass.timingDict.Add("OpenInfo", 7347);
-		MainClass.timingDict.Add("AfterDuelClashLog", 7348);
+		// MainClass.timingDict.Add("AfterDuranteAnim", 7342);
+		// MainClass.timingDict.Add("OnDashboardSkillHover", 7343);
+		// MainClass.timingDict.Add("OnSlotHoverTarget", 7344);
+		// MainClass.timingDict.Add("OnSlotHoveredBy", 7345);
+		// MainClass.timingDict.Add("OnDeselectSinGlobal", 7346);
+		// MainClass.timingDict.Add("OpenInfo", 7347);
+		// MainClass.timingDict.Add("AfterDuelClashLog", 7348);
 
 		try
 		{
-			harmony.PatchAll(typeof(Patch_DefenseChange));
-			harmony.PatchAll(typeof(Modular_SetupModular));
-			harmony.PatchAll(typeof(Modular_EnactConsequence));
-			harmony.PatchAll(typeof(BuffModel_OverwritePanic));
-			harmony.PatchAll(typeof(EquipDefenseOperation));
+			harmony.PatchAll(typeof(Patch_DefenseChange)); //changedefense temu
+			// harmony.PatchAll(typeof(Modular_SetupModular));
+			harmony.PatchAll(typeof(Modular_EnactConsequence)); //Styx's string parser
+			harmony.PatchAll(typeof(BuffModel_OverwritePanic)); //Styx's panic stuffs
+			harmony.PatchAll(typeof(EquipDefenseOperation)); //saslotindex supports
 			//harmony.PatchAll(typeof(CustomPatch_Mellohi));
-			harmony.PatchAll(typeof(BattleActionModelManager_Patches));
-			harmony.PatchAll(typeof(PassiveDetail_Patches));
-			harmony.PatchAll(typeof(BuffModel_Patches));
-			harmony.PatchAll(typeof(WaitCommand_Patches));
-			harmony.PatchAll(typeof(SinActionModelPatches));
+			harmony.PatchAll(typeof(BattleActionModelManager_Patches)); //SortAction
+			harmony.PatchAll(typeof(PassiveDetail_Patches)); //EnemyKillAbnor
+			harmony.PatchAll(typeof(BuffModel_Patches)); //Dynamic Locale
+			// harmony.PatchAll(typeof(WaitCommand_Patches));
+			// harmony.PatchAll(typeof(SinActionModelPatches));
 			// harmony.PatchAll(typeof(GateSP));
-			harmony.PatchAll(typeof(OneCoinLog_Patches));
-			harmony.PatchAll(typeof(DuranteManager));
-			harmony.PatchAll(typeof(SlotHoveringPatch));
-			harmony.PatchAll(typeof(ResetDatas_Patch));
-			harmony.PatchAll(typeof(Modular_VisualUpdateForSpecialPatch));
-			harmony.PatchAll(typeof(OpenInfo_Patches));
-			harmony.PatchAll(typeof(BattleLog_Parrying_Patch));
+			// harmony.PatchAll(typeof(OneCoinLog_Patches));
+			// harmony.PatchAll(typeof(DuranteManager));
+			// harmony.PatchAll(typeof(SlotHoveringPatch));
+			harmony.PatchAll(typeof(ResetDatas_Patch)); //reset variables
+			harmony.PatchAll(typeof(Modular_VisualUpdateForSpecialPatch)); //SortAction left
+			// harmony.PatchAll(typeof(OpenInfo_Patches));
+			// harmony.PatchAll(typeof(BattleLog_Parrying_Patch));
 			// harmony.PatchAll(typeof(CharacterState_Patches));
 			// harmony.PatchAll(typeof(SkillAbilityMang_Patch));
 
@@ -595,15 +594,15 @@ public class Main : BasePlugin
 			// MainClass.luaFunctionDict["clearallgdata"] = new MTCustomScripts.LuaFunctions.LuaFunctionClearGlobalVarMT();
 			// MainClass.luaFunctionDict["gbkeyword"] = new MTCustomScripts.LuaFunctions.LuaFunctionGainBuffKeyword();
 			// MainClass.luaFunctionDict["getcurrentmapid"] = new MTCustomScripts.LuaFunctions.GetCurrentMapID();
-			MainClass.luaFunctionDict["listrelatedkeywords"] = new MTCustomScripts.LuaFunctions.LuaFunctionListRelatedKeywords();
+			// MainClass.luaFunctionDict["listrelatedkeywords"] = new MTCustomScripts.LuaFunctions.LuaFunctionListRelatedKeywords();
 			// MainClass.luaFunctionDict["getappearanceid"] = new MTCustomScripts.LuaFunctions.LuaFunctionGetAppearanceID();
 			MainClass.luaFunctionDict["listallskills"] = new MTCustomScripts.LuaFunctions.LuaFunctionListAllSkills();
 			// MainClass.luaFunctionDict["listbreakvalues"] = new MTCustomScripts.LuaFunctions.LuaFunctionListBreakSectionValue();
 			MainClass.luaFunctionDict["listegoskillids"] = new MTCustomScripts.LuaFunctions.LuaFunctionListEgoSkillIDs();
 			MainClass.luaFunctionDict["listpassiveids"] = new MTCustomScripts.LuaFunctions.LuaFunctionListPassiveIDs();
-			MainClass.luaFunctionDict["listskillkeywords"] = new MTCustomScripts.LuaFunctions.LuaFunctionListSkillKeywordList();
+			// MainClass.luaFunctionDict["listskillkeywords"] = new MTCustomScripts.LuaFunctions.LuaFunctionListSkillKeywordList();
 			MainClass.luaFunctionDict["listbattleactions"] = new MTCustomScripts.LuaFunctions.LuaFunctionListBattleActions();
-			MainClass.luaFunctionDict["getbufflocaledata"] = new MTCustomScripts.LuaFunctions.LuaFunctionGetBuffLocaleData();
+			// MainClass.luaFunctionDict["getbufflocaledata"] = new MTCustomScripts.LuaFunctions.LuaFunctionGetBuffLocaleData();
 			MainClass.luaFunctionDict["listactiontargetingthisslot"] = new MTCustomScripts.LuaFunctions.LuaFunctionListActionTargetingThisSlot();
 			MainClass.luaFunctionDict["listallskillsmt"] = new MTCustomScripts.LuaFunctions.LuaFunctionListAllSkillsMT();
 			// MainClass.luaFunctionDict["getrandombuff"] = new LuaFunctionGetRandomBuff(); //Object reference not set to an instance of an object
@@ -647,20 +646,20 @@ public class Main : BasePlugin
 			MainClass.acquirerDict["getskillslotindex"] = new MTCustomScripts.Acquirers.AcquirerGetSkillSlotIndex();
 			MainClass.acquirerDict["issinnerfielded"] = new MTCustomScripts.Acquirers.AcquirerIsSinnerFielded();
 			MainClass.acquirerDict["hasskillondashboard"] = new MTCustomScripts.Acquirers.AcquirerHasSkillOnDashboard();
-			MainClass.acquirerDict["getworldpos"] = new MTCustomScripts.Acquirers.AcquirerGetWorldPosition();
+			// MainClass.acquirerDict["getworldpos"] = new MTCustomScripts.Acquirers.AcquirerGetWorldPosition();
 			MainClass.acquirerDict["isunitpartofreson"] = new MTCustomScripts.Acquirers.AcquirerIsUnitPartOfReson();
 			MainClass.acquirerDict["isreusedskill"] = new MTCustomScripts.Acquirers.AcquirerIsReusedSkill();
 			MainClass.acquirerDict["getspeedadder"] = new MTCustomScripts.Acquirers.AcquirerGetSpeedAdder();
-			MainClass.acquirerDict["gettimingid"] = new MTCustomScripts.Acquirers.AcquirerGetTimingID();
-			MainClass.acquirerDict["hasskilleffect"] = new MTCustomScripts.Acquirers.AcquirerHasSkillEffect();
-			MainClass.acquirerDict["getmang"] = new MTCustomScripts.Acquirers.AcquirerGetMang();
-			MainClass.acquirerDict["getexpectedskillpower"] = new MTCustomScripts.Acquirers.AcquirerGetExpectedSkillPower();
+			// MainClass.acquirerDict["gettimingid"] = new MTCustomScripts.Acquirers.AcquirerGetTimingID();
+			// MainClass.acquirerDict["hasskilleffect"] = new MTCustomScripts.Acquirers.AcquirerHasSkillEffect();
+			// MainClass.acquirerDict["getmang"] = new MTCustomScripts.Acquirers.AcquirerGetMang();
+			// MainClass.acquirerDict["getexpectedskillpower"] = new MTCustomScripts.Acquirers.AcquirerGetExpectedSkillPower();
 			MainClass.acquirerDict["hasskillkeyword"] = new MTCustomScripts.Acquirers.AcquirerHasSkillKeyword();
-			MainClass.acquirerDict["getsepiralevel"] = new MTCustomScripts.Acquirers.AcquirerGetSepiraLevel();
+			// MainClass.acquirerDict["getsepiralevel"] = new MTCustomScripts.Acquirers.AcquirerGetSepiraLevel();
 			MainClass.acquirerDict["getcoinindex"] = new MTCustomScripts.Acquirers.AcquirerGetCoinIndex();
 			MainClass.acquirerDict["getmodularvalue"] = new MTCustomScripts.Acquirers.AcquirerGetModularValue();
 			MainClass.acquirerDict["getkeyinput"] = new MTCustomScripts.Acquirers.AcquirerGetKeyInput();
-			MainClass.acquirerDict["getparryingclashpower"] = new MTCustomScripts.Acquirers.AcquirerGetParryingClashPower();
+			// MainClass.acquirerDict["getparryingclashpower"] = new MTCustomScripts.Acquirers.AcquirerGetParryingClashPower();
 
 			//Override
 			// MainClass.acquirerDict["getcoinscale"] = new MTCustomScripts.Acquirers.AcquirerOneScale();
@@ -694,13 +693,13 @@ public class Main : BasePlugin
 			MainClass.consequenceDict["addskill"] = new MTCustomScripts.Consequences.ConsequenceAddSkill();
 			MainClass.consequenceDict["removeskill"] = new MTCustomScripts.Consequences.ConsequenceRemoveSkill();
 			MainClass.consequenceDict["clearallunitscript"] = new MTCustomScripts.Consequences.ConsequenceClearUnitScript();
-			MainClass.consequenceDict["changehp"] = new MTCustomScripts.Consequences.ConsequenceChangeHp();
+			// MainClass.consequenceDict["changehp"] = new MTCustomScripts.Consequences.ConsequenceChangeHp();
 			// MainClass.consequenceDict["changesp"] = new MTCustomScripts.Consequences.ConsequenceChangeSp();
 			// MainClass.consequenceDict["instantdeath"] = new MTCustomScripts.Consequences.ConsequenceInstantDeath();
 			// MainClass.consequenceDict["changetakebuffdmg"] = new MTCustomScripts.Consequences.ConsequenceChangeTakeBuffDamage(); //doesnt work
 			// MainClass.consequenceDict["lbreak"] = new ModularSkillScripts.Consequence.ConsequenceBreak();
 			MainClass.consequenceDict["addcoin"] = new MTCustomScripts.Consequences.ConsequenceAddCoin();
-			MainClass.consequenceDict["removecoin"] = new MTCustomScripts.Consequences.ConsequenceRemoveCoin();
+			// MainClass.consequenceDict["removecoin"] = new MTCustomScripts.Consequences.ConsequenceRemoveCoin();
 			MainClass.consequenceDict["changecolor"] = new MTCustomScripts.Consequences.ConsequenceChangeCoinType();
 			MainClass.consequenceDict["changeabilitymoduleproperty"] = new MTCustomScripts.Consequences.ConsequenceChangeAbilityModuleProperty();
 			MainClass.consequenceDict["clearskillabilities"] = new MTCustomScripts.Consequences.ConsequenceClearSkillAbilities();
@@ -708,7 +707,7 @@ public class Main : BasePlugin
 			MainClass.consequenceDict["addskillability"] = new MTCustomScripts.Consequences.ConsequenceAddSkillAbility();
 			MainClass.consequenceDict["removealltargetexceptmaintarget"] = new MTCustomScripts.Consequences.ConsequenceRemoveAllTargetExceptMainTarget();
 			MainClass.consequenceDict["modifysubtarget"] = new MTCustomScripts.Consequences.ConsequenceModifySubTargetList();
-			MainClass.consequenceDict["setmaintarget"] = new MTCustomScripts.Consequences.ConsequenceSetMainTarget();
+			// MainClass.consequenceDict["setmaintarget"] = new MTCustomScripts.Consequences.ConsequenceSetMainTarget();
 			MainClass.consequenceDict["addcoinability"] = new MTCustomScripts.Consequences.ConsequenceAddCoinAbility();
 			// MainClass.consequenceDict["setspusage"] = new MTCustomScripts.Consequences.ConsequenceSetSpUsage();
 			// MainClass.consequenceDict["addego"] = new MTCustomScripts.Consequences.ConsequenceAddEgo();
@@ -723,9 +722,9 @@ public class Main : BasePlugin
 			//MainClass.consequenceDict["replaceallaffinity"] = new MTCustomScripts.Consequences.ConsequenceReplaceAllAffinity();
 			MainClass.consequenceDict["replaceskillondashboard"] = new MTCustomScripts.Consequences.ConsequenceReplaceSkillOnDashboard();
 			MainClass.consequenceDict["upgradeskillondashboard"] = new MTCustomScripts.Consequences.ConsequenceUpgradeSkillOnDashboard();
-			MainClass.consequenceDict["addduel"] = new MTCustomScripts.Consequences.ConsequenceAddDuel();
+			// MainClass.consequenceDict["addduel"] = new MTCustomScripts.Consequences.ConsequenceAddDuel();
 			MainClass.consequenceDict["changemaintarget"] = new MTCustomScripts.Consequences.ConsequenceChangeMainTarget();
-			MainClass.consequenceDict["setworldpos"] = new MTCustomScripts.Consequences.ConsequenceSetWorldPosition();
+			// MainClass.consequenceDict["setworldpos"] = new MTCustomScripts.Consequences.ConsequenceSetWorldPosition();
 			MainClass.consequenceDict["activateegopassive"] = new MTCustomScripts.Consequences.ConsequenceActivateEGOPassive();
 			MainClass.consequenceDict["setactionindex"] = new MTCustomScripts.Consequences.ConsequenceSetActionIndex();
 			MainClass.consequenceDict["forceendduel"] = new MTCustomScripts.Consequences.ConsequenceForceEndDuel();
@@ -742,12 +741,12 @@ public class Main : BasePlugin
 			MainClass.consequenceDict["refreshskillbag"] = new MTCustomScripts.Consequences.ConsequenceRefreshSkillBag();
 			MainClass.consequenceDict["resetskillslots"] = new MTCustomScripts.Consequences.ConsequenceResetSkillSlots();
 			MainClass.consequenceDict["addmang"] = new MTCustomScripts.Consequences.ConsequenceAddMang();
-			MainClass.consequenceDict["setspeed"] = new MTCustomScripts.Consequences.ConsequenceSetSpeed();
-			MainClass.consequenceDict["setspeedlimit"] = new MTCustomScripts.Consequences.ConsequenceSetSpeedLimit();
+			// MainClass.consequenceDict["setspeed"] = new MTCustomScripts.Consequences.ConsequenceSetSpeed();
+			// MainClass.consequenceDict["setspeedlimit"] = new MTCustomScripts.Consequences.ConsequenceSetSpeedLimit();
 			MainClass.consequenceDict["allowrefreshrenderer"] = new MTCustomScripts.Consequences.ConsequenceAllowRefreshRenderer();
 			MainClass.consequenceDict["setmodularvalue"] = new MTCustomScripts.Consequences.ConsequenceSetModularValue();
-			MainClass.consequenceDict["allowopeninfo"] = new MTCustomScripts.Consequences.ConsequenceAllowOpenInfo();
-			MainClass.consequenceDict["removeallactions"] = new MTCustomScripts.Consequences.ConsequenceRemoveAllActions();
+			// MainClass.consequenceDict["allowopeninfo"] = new MTCustomScripts.Consequences.ConsequenceAllowOpenInfo();
+			// MainClass.consequenceDict["removeallactions"] = new MTCustomScripts.Consequences.ConsequenceRemoveAllActions();
 			MainClass.consequenceDict["defenseequipeffect"] = new MTCustomScripts.Consequences.ConsequenceDefenseEquipEffect();
 
 			//Sec
