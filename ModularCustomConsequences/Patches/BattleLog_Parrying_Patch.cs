@@ -135,5 +135,5 @@ public class BattleLog_Parrying_Patch
         }
 
         MTCustomScripts.Main.currentBattleLog_Parrying = null;
-	}   
+	}
 }
